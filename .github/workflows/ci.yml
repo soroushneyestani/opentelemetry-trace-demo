@@ -1,0 +1,76 @@
+name: Trace verification
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Ubuntu trace and source verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.4'
+          cache: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.17'
+
+      - name: Verify modules, formatting, vet, tests and build
+        shell: pwsh
+        run: ./scripts/verify.ps1
+
+      - name: Scan the reachable history
+        env:
+          GOTOOLCHAIN: local
+        run: >-
+          go run github.com/zricethezav/gitleaks/v8@v8.30.1
+          git --redact=100 --no-banner --log-opts='--all --full-history' .
+
+      - name: Verify the exact source package
+        run: |
+          python3 -B scripts/release_source.py build "$GITHUB_SHA"
+          python3 -B scripts/release_source.py verify "$GITHUB_SHA"
+
+      - name: Validate Dockerfile and Compose
+        run: |
+          docker buildx build --check --platform linux/amd64 .
+          docker compose config --quiet
+
+      - name: Verify real SQLite, Collector and Jaeger traces
+        run: python3 -B scripts/verify_stack.py --output bin/verify/traces --revision "$GITHUB_SHA"
+
+      - name: Measure overhead with verified OTLP delivery
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: python3 -B scripts/benchmark.py --output bin/verify/performance --revision "$GITHUB_SHA"
+
+      - name: Retain tests, traces, and measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trace-verification
+          path: |
+            bin/verify/go-test.jsonl
+            bin/verify/traces/
+            bin/verify/performance/
+          if-no-files-found: warn
+
+      - name: Retain the exact source package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: source-candidate
+          path: bin/release/v0.1.0/${{ github.sha }}/
+          if-no-files-found: error

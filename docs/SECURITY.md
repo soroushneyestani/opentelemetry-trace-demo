@@ -1,0 +1,7 @@
+# Security and telemetry privacy
+
+Use synthetic data in this local fixture. The application records fixed HTTP method, route template and response status, and short database operation and error categories. It excludes authorization and session headers, request bodies, query strings, raw paths, SQL text, database parameter values and raw exceptions. The application request ID is validated and kept in response headers and logs. Clients should use opaque identifiers in that field. Baggage and tracestate are discarded at the application boundary.
+
+Only the demonstration HTTP service and Jaeger UI bind loopback host ports. Collector health and ingestion and Jaeger ingestion stay on the project network. A program with host access or a process on that network is inside this local trust boundary. The example transports OTLP without TLS within the stack. Containers and their host daemon remain trusted. The stateless HTTP fixture has no application authentication, and the example is intended for local use.
+
+The app's finite request, database and export budgets limit the effect of downstream errors. The exporter redacts response details and does not forward configured environment headers. Module versions and hashes are pinned and CI uses read-only repository permissions. The source scan and synthetic telemetry tests establish the checked scope. Review secrets, licenses and exposure again before distribution. [Threat and error behavior](ERROR_HANDLING.md)

@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+    platform: linux/amd64
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    environment:
+      LISTEN_ADDR: ":8080"
+      TRACE_MODE: "${TRACE_MODE:-otlp}"
+      TRACE_SAMPLE_RATIO: "${TRACE_SAMPLE_RATIO:-1}"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://collector:4318/v1/traces
+      DEPLOYMENT_ENVIRONMENT: development
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      - collector
+    stop_grace_period: 7s
+
+  collector:
+    image: otel/opentelemetry-collector:0.166.0@sha256:eb2ba41336360f803f17538beaa916d3797f068a65a65f7efadaa0650be038b3
+    platform: linux/amd64
+    command:
+      - --config=/etc/otelcol/config.yaml
+    volumes:
+      - ./infra/collector.yaml:/etc/otelcol/config.yaml:ro
+    mem_limit: 256m
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0@sha256:1d157a0fa25fb0e1588427522031bce7aad80152800df62772511b8b4916140e
+    platform: linux/amd64
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"

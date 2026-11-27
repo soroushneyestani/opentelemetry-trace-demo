@@ -1,0 +1,259 @@
+{
+  "connections": 4,
+  "environment": {
+    "collector": "0.166.0",
+    "compose": "2.38.2",
+    "docker_engine": "28.0.4",
+    "go": "1.27.4",
+    "jaeger": "2.23.0",
+    "opentelemetry_sdk": "1.47.0",
+    "python": "3.13.17",
+    "runner": "GitHub-hosted Ubuntu 24.04 amd64",
+    "runner_image_version": "20261122.23.1",
+    "sqlite": "3.54.1"
+  },
+  "fixture": "GET /items/demo against identical real SQLite seed rows",
+  "http_reuse": "Each worker retains its HTTP/1.1 connection from warm-up through measurement.",
+  "measurement_scope": "Original synthetic candidate benchmark. Public main CI measurements are reported separately.",
+  "medians_and_spread": {
+    "off": {
+      "error_rate": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_ms": {
+        "max": 1.669252425,
+        "median": 1.5995528541666666,
+        "min": 1.5068016041666668
+      },
+      "p50_ms": {
+        "max": 1.516303,
+        "median": 1.44184,
+        "min": 1.407238
+      },
+      "p95_ms": {
+        "max": 2.955066,
+        "median": 2.859741,
+        "min": 2.502672
+      },
+      "p99_ms": {
+        "max": 5.132617,
+        "median": 4.980155,
+        "min": 3.265943
+      },
+      "throughput_rps": {
+        "max": 2542.0658676593516,
+        "median": 2413.1031015795147,
+        "min": 2368.5167282415223
+      }
+    },
+    "otlp": {
+      "error_rate": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_ms": {
+        "max": 1.9029831625,
+        "median": 1.8339879916666668,
+        "min": 1.7865036583333334
+      },
+      "p50_ms": {
+        "max": 1.689868,
+        "median": 1.660342,
+        "min": 1.621095
+      },
+      "p95_ms": {
+        "max": 4.021404,
+        "median": 3.150329,
+        "min": 3.080448
+      },
+      "p99_ms": {
+        "max": 6.238476,
+        "median": 4.993329,
+        "min": 4.680874
+      },
+      "throughput_rps": {
+        "max": 2176.9654487645557,
+        "median": 2109.2199434971612,
+        "min": 2038.4982974207408
+      }
+    }
+  },
+  "modes": {
+    "off": "no-op provider",
+    "otlp": "ratio 1 with Collector and Jaeger"
+  },
+  "normalized_benchmark_inputs_sha256": "d2cad676dd952a7e63a0954ae05f688eaaf29e4e00b8531a5a343cf1274f6b89",
+  "otlp_overhead": {
+    "error_rate": {
+      "otlp_minus_off": 0.0,
+      "percentage_of_off": null
+    },
+    "mean_ms": {
+      "otlp_minus_off": 0.23443513750000022,
+      "percentage_of_off": 14.65629203119618
+    },
+    "p50_ms": {
+      "otlp_minus_off": 0.21850199999999997,
+      "percentage_of_off": 15.154386062253785
+    },
+    "p95_ms": {
+      "otlp_minus_off": 0.29058800000000007,
+      "percentage_of_off": 10.161339785665907
+    },
+    "p99_ms": {
+      "otlp_minus_off": 0.013174000000000241,
+      "percentage_of_off": 0.26452991924950614
+    },
+    "throughput_rps": {
+      "otlp_minus_off": -303.8831580823535,
+      "percentage_of_off": -12.593044942151227
+    }
+  },
+  "percentiles": "Nearest-rank elapsed local HTTP round trips for successful requests.",
+  "process_scope": "CPU ticks and RSS from the application process where visible. Peak RSS covers its lifetime.",
+  "request_count_per_trial": 240,
+  "trials": [
+    {
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.669252425,
+      "p50_ms": 1.516303,
+      "p95_ms": 2.859741,
+      "p99_ms": 4.980155,
+      "pair": 1,
+      "process_measurements": {
+        "process_cpu_ms": 50.0,
+        "process_peak_since_start_kib": 18852,
+        "rss_after_kib": 18852,
+        "rss_before_kib": 17172
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 0,
+      "seconds": 0.10132924,
+      "successes": 240,
+      "throughput_rps": 2368.5167282415223,
+      "trace_mode": "off"
+    },
+    {
+      "app_export_errors_logged": 0,
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.8339879916666668,
+      "p50_ms": 1.660342,
+      "p95_ms": 3.150329,
+      "p99_ms": 4.993329,
+      "pair": 1,
+      "process_measurements": {
+        "process_cpu_ms": 80.0,
+        "process_peak_since_start_kib": 21972,
+        "rss_after_kib": 21972,
+        "rss_before_kib": 17608
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 3,
+      "seconds": 0.113786142,
+      "successes": 240,
+      "throughput_rps": 2109.2199434971612,
+      "trace_mode": "otlp",
+      "unique_trace_headers": 240
+    },
+    {
+      "app_export_errors_logged": 0,
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.9029831625,
+      "p50_ms": 1.689868,
+      "p95_ms": 4.021404,
+      "p99_ms": 6.238476,
+      "pair": 2,
+      "process_measurements": {
+        "process_cpu_ms": 70.0,
+        "process_peak_since_start_kib": 21732,
+        "rss_after_kib": 21732,
+        "rss_before_kib": 17592
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 3,
+      "seconds": 0.117733726,
+      "successes": 240,
+      "throughput_rps": 2038.4982974207408,
+      "trace_mode": "otlp",
+      "unique_trace_headers": 240
+    },
+    {
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.5068016041666668,
+      "p50_ms": 1.407238,
+      "p95_ms": 2.502672,
+      "p99_ms": 3.265943,
+      "pair": 2,
+      "process_measurements": {
+        "process_cpu_ms": 60.0,
+        "process_peak_since_start_kib": 18920,
+        "rss_after_kib": 18920,
+        "rss_before_kib": 17304
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 0,
+      "seconds": 0.094411401,
+      "successes": 240,
+      "throughput_rps": 2542.0658676593516,
+      "trace_mode": "off"
+    },
+    {
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.5995528541666666,
+      "p50_ms": 1.44184,
+      "p95_ms": 2.955066,
+      "p99_ms": 5.132617,
+      "pair": 3,
+      "process_measurements": {
+        "process_cpu_ms": 50.0,
+        "process_peak_since_start_kib": 18908,
+        "rss_after_kib": 18908,
+        "rss_before_kib": 17176
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 0,
+      "seconds": 0.099457002,
+      "successes": 240,
+      "throughput_rps": 2413.1031015795147,
+      "trace_mode": "off"
+    },
+    {
+      "app_export_errors_logged": 0,
+      "completed_attempts": 240,
+      "error_rate": 0.0,
+      "failures": 0,
+      "mean_ms": 1.7865036583333334,
+      "p50_ms": 1.621095,
+      "p95_ms": 3.080448,
+      "p99_ms": 4.680874,
+      "pair": 3,
+      "process_measurements": {
+        "process_cpu_ms": 80.0,
+        "process_peak_since_start_kib": 22076,
+        "rss_after_kib": 22076,
+        "rss_before_kib": 17512
+      },
+      "requested": 240,
+      "sampled_traces_retrieved": 3,
+      "seconds": 0.110245204,
+      "successes": 240,
+      "throughput_rps": 2176.9654487645557,
+      "trace_mode": "otlp",
+      "unique_trace_headers": 240
+    }
+  ],
+  "warmup_count_per_trial": 24
+}

@@ -1,0 +1,7 @@
+# Instrumentation and delivery
+
+The application accepts an explicit tracer provider, so tests can use a deterministic in-memory exporter. The native default `TRACE_MODE=off` uses the OpenTelemetry no-op provider. `TRACE_MODE=otlp` installs a bounded asynchronous batch processor and an OTLP HTTP/protobuf exporter. Compose configures the collector URL `http://collector:4318/v1/traces` inside the project network.
+
+The SDK queue holds up to 2,048 spans, with batches up to 256 and a 200 ms batch interval. An export attempt has a 750 ms time budget. The client has no retries, redirect following or proxy. The Collector adds a short batch step, then uses OTLP gRPC to Jaeger with bounded attempt time, no persistent queue and no retries in the demonstration pipeline. Both stages can lose spans during overload or outages.
+
+The ratio ranges from 0 through 1. The default 1 records all eligible requests in the test fixture. Inbound flags do not override the local deterministic trace-ID sampling decision for a remote parent. The batch processor dispatches spans outside normal requests. Export failures emit a sanitized diagnostic. A bounded shutdown attempts to send queued spans. An HTTP response indicates business success or failure independently of trace delivery. [OpenTelemetry Go documentation](https://opentelemetry.io/docs/languages/go/instrumentation/) · [Collector resiliency](https://opentelemetry.io/docs/collector/resiliency/)
